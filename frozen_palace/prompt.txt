@@ -1,0 +1,46 @@
+Build a single self-contained HTML file: an interactive low-poly 3D diorama of a frozen
+imperial palace on a windswept polar plain, using Three.js (ES modules from a CDN). No
+external models or images — generate all geometry from primitives in code and paint textures
+(snow, ice, banners, heraldry) on <canvas>.
+
+Style: a floating diorama block (snow-swept top, layered permafrost, blue glacial ice strata
+and bare rock on the sides, long icicles under the rim) on a deep indigo sky gradient with a
+faint aurora. MeshToonMaterial with a 3-step gradient map, dark ink outlines (OutlineEffect),
+soft directional shadows. Palette: white, pale cyan, slate blue, gunmetal, with cold
+cryo-blue glow and a few points of warm amber as the only heat in the scene.
+
+Scene:
+- A central palace on a raised stone plinth: a tall stepped tower core, flanking wings with
+  steep conical roofs, onion-dome caps in tarnished copper-green, arched windows glowing
+  faint blue, buttresses rimed with ice. Everything built from primitives — no curves beyond
+  low-segment lathes and cones.
+- A frozen approach: a long processional stair, ice-sheened flagstones, paired braziers
+  burning pale blue, iron lamp posts, and tall banners on poles snapping in the wind with a
+  canvas-painted crest.
+- A ring of defensive outworks: low stone walls, a gatehouse with a raised portcullis,
+  watchtowers, crates and barrels under tarpaulins, a cannon-like emplacement pointed at the
+  horizon.
+- Surrounding plain: frozen fountain, a cracked ice lake with pale blue depth fog, bare birch
+  trees with white trunks, heavy-laden evergreens, drifts banked against every vertical
+  surface, boot-trail paths painted into the snow texture.
+- A small industrial corner: a workshop with a smoking chimney, pipework, a woodpile, glowing
+  blue crystal ore clusters half-buried in the snow.
+
+Animation:
+- Slow aurora ribbon drifting across the sky; the palace windows pulse very gently out of sync.
+- A patrol of three tiny figures (capsule + sphere primitives, hooded cloaks) walks a loop
+  around the outer wall, pausing at the gatehouse. Clipping planes hide them behind the
+  gatehouse arch.
+- Brazier flames flicker with additive sprites; a faint cryo mist rolls across the ice lake.
+- ~460 instanced snowflakes drifting in the wind, plus a thin ground-level blowing-snow layer.
+- Slow auto-orbit camera; OrbitControls for drag and zoom.
+
+UI (English): bottom-left title "Zapolyarny / The Everfrozen Seat" with a small caption;
+bottom-right glass toolbar with Day / Night, Orbit on/off, and Blizzard (ramps the snow and
+wind up for ~10 s, then settles). Night mode: near-black sky with dense stars and a stronger
+aurora, every window lit, lamp and brazier point lights with additive glow sprites, the
+palace crest uplit from below.
+
+Technical: merge static meshes by material into a few dozen draw calls; use a seeded random so
+the scene is identical on every load; responsive down to phone width; respect
+prefers-reduced-motion.
